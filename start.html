@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Orienteerumine</h1>
+    <p>Sisesta tiimi nimi</p>
+
+    <input id="teamName" placeholder="Tiimi nimi" />
+    <button id="startBtn">Alusta</button>
+
+    <p id="status"></p>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('startBtn').addEventListener('click', async () => {
+      const name = document.getElementById('teamName').value.trim();
+
+      if (!name) {
+        alert('Sisesta tiimi nimi');
+        return;
+      }
+
+      const team = await createTeam(name);
+
+      localStorage.setItem('teamId', team.id);
+      localStorage.setItem('teamName', team.name);
+
+      document.getElementById('status').innerHTML = '✓ Registreeritud';
+    });
+  </script>
+</body>
+</html>
