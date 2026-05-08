@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Leaderboard</h1>
+
+    <div id="list"></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    async function load() {
+      const data = await getLeaderboard();
+
+      const list = document.getElementById('list');
+
+      list.innerHTML = '';
+
+      data.reverse().forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'team-card';
+
+        div.innerHTML = `
+          <strong>${item.teams.name}</strong><br>
+          ${item.checkpoint}<br>
+          ${new Date(item.created_at).toLocaleString()}
+        `;
+
+        list.appendChild(div);
+      });
+    }
+
+    load();
+  </script>
+</body>
+</html>
