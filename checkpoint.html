@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkpoint</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Checkpoint</h1>
+
+    <div id="result"></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    async function run() {
+      const params = new URLSearchParams(window.location.search);
+      const checkpoint = params.get('cp');
+
+      const teamId = localStorage.getItem('teamId');
+      const teamName = localStorage.getItem('teamName');
+
+      if (!teamId) {
+        document.getElementById('result').innerHTML = `
+          <p class="error">Tiim pole registreeritud</p>
+          <a href="start.html">Mine starti</a>
+        `;
+        return;
+      }
+
+      const ok = await createCheckin(teamId, checkpoint);
+
+      if (ok) {
+        document.getElementById('result').innerHTML = `
+          <p class="success">✓ Punkt registreeritud</p>
+          <p>Tiim: ${teamName}</p>
+          <p>Checkpoint: ${checkpoint}</p>
+        `;
+      } else {
+        document.getElementById('result').innerHTML = `
+          <p class="error">Viga registreerimisel</p>
+        `;
+      }
+    }
+
+    run();
+  </script>
+</body>
+</html>
